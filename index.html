@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROSMART AI | Smart Farming Dashboard</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7f1;color:#183322}
+    header{background:#174b2b;color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#d5ead9}
+    main{max-width:1100px;margin:28px auto;padding:0 18px}
+    .status{background:white;border:1px solid #dce8dc;border-radius:12px;padding:16px;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+    .card{background:white;border:1px solid #dce8dc;border-radius:14px;padding:20px;box-shadow:0 3px 12px #163b1b0b}
+    .card h2{font-size:15px;color:#52715a;margin:0 0 12px}.value{font-size:30px;font-weight:700;color:#174b2b}
+    .unit{font-size:13px;color:#718477}.note{font-size:12px;color:#78877b;margin-top:9px}
+    .insight{margin-top:18px;background:#e4f1e5;border-radius:12px;padding:18px;line-height:1.5}
+    button{background:#176334;color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}
+    footer{text-align:center;color:#718477;font-size:12px;padding:28px}
+  </style>
+</head>
+<body>
+<header><div><h1>🌱 AGROSMART AI</h1><p>Intelligent monitoring for smarter farming</p></div><span id="connection">Waiting for sensor bridge…</span></header>
+<main>
+  <section class="status"><strong>System status:</strong> <span id="status">Not connected</span><br><small>Connect the local Python sensor bridge to display live readings.</small></section>
+  <section class="grid">
+    <article class="card"><h2>pH SENSOR (RAW)</h2><div class="value" id="ph">--</div><div class="note">Uncalibrated raw reading — not a valid pH value yet.</div></article>
+    <article class="card"><h2>WATER SENSOR</h2><div class="value" id="water">--</div><div class="note">Raw sensor output; meaning needs verification.</div></article>
+    <article class="card"><h2>LIGHT SENSOR (RAW)</h2><div class="value" id="light">--</div><div class="note">Raw reading; not converted to lux.</div></article>
+    <article class="card"><h2>TEMPERATURE (RAW)</h2><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
+  </section>
+  <section class="insight"><h2>🌿 Farming insight</h2><p id="insight">Live readings will appear here when the sensor bridge is connected. Calibrate and verify sensors before using readings for crop decisions.</p></section>
+  <p><button onclick="refreshData()">Refresh readings</button></p>
+</main>
+<footer>AGROSMART AI • Student smart-farming prototype • Sensor readings are experimental</footer>
+<script>
+async function refreshData(){
+  try{
+    const response=await fetch('http://127.0.0.1:5000/data',{cache:'no-store'});
+    if(!response.ok) throw new Error('Bridge unavailable');
+    const d=await response.json();
+    document.getElementById('ph').textContent=d.ph_raw ?? '--';
+    document.getElementById('water').textContent=d.water ?? '--';
+    document.getElementById('light').textContent=d.light_raw ?? '--';
+    document.getElementById('temperature').textContent=d.temperature_raw ?? '--';
+    document.getElementById('status').textContent='Connected — data received';
+    document.getElementById('connection').textContent='🟢 Sensor bridge connected';
+    document.getElementById('insight').textContent='Readings received. pH is currently uncalibrated and the temperature, light and water values are raw; verify sensor calibration and units before making farming recommendations.';
+  }catch(e){
+    document.getElementById('status').textContent='Waiting for local Python bridge';
+    document.getElementById('connection').textContent='⚪ Not connected';
+  }
+}
+refreshData();
+setInterval(refreshData,2000);
+</script>
+</body>
+</html>
