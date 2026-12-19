@@ -68,6 +68,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
    <p class="small">Plant profiles are being loaded from crops.json.</p>
   </div>
  </section>
+
+ <section class="section">
+  <h2>✨ Find plants for your existing space</h2>
+  <p class="small">Describe the place where you want to grow plants. AGROSMART AI will match it with the plant collection. These are starter rule-based suggestions; sensor readings are not yet calibrated for automatic matching.</p>
+  <div class="controls">
+   <div><label for="place">Where will the plant be kept?</label><select id="place"><option value="balcony">Balcony / terrace</option><option value="indoor">Inside home, near a bright window</option><option value="outdoor">Outdoor garden / open area</option></select></div>
+   <div><label for="sun">Daily direct sunlight</label><select id="sun"><option value="low">Low: 1–2 hours</option><option value="partial" selected>Partial: 3–5 hours</option><option value="high">Strong: 6+ hours</option></select></div>
+   <div><label for="space">Available space</label><select id="space"><option value="tiny">Very small: windowsill / small pot</option><option value="small" selected>Small: a few pots / narrow planter</option><option value="medium">Medium: several pots / larger planter</option></select></div>
+  </div>
+  <button type="button" id="recommendBtn">Suggest plants for my space</button>
+  <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
+ </section>
  <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
 </main>
 <script>
@@ -115,6 +127,57 @@ function showPlant(name){
  });
  details.append(heading,category,type,why,meta);
 }
+
+const recommendationBox=document.getElementById('recommendations');
+const plantTraits={
+ 'Marigold':{sun:'high',space:'small',places:['balcony','outdoor']},
+ 'Portulaca (Moss Rose)':{sun:'high',space:'tiny',places:['balcony','outdoor']},
+ 'Tulsi (Holy Basil)':{sun:'partial',space:'small',places:['indoor','balcony','outdoor']},
+ 'Strawberry':{sun:'high',space:'small',places:['balcony','outdoor']},
+ 'Dwarf Lemon':{sun:'high',space:'medium',places:['balcony','outdoor']},
+ 'Cherry Tomato':{sun:'high',space:'medium',places:['balcony','outdoor']},
+ 'Spinach':{sun:'partial',space:'small',places:['balcony','outdoor']},
+ 'Radish':{sun:'partial',space:'small',places:['balcony','outdoor']},
+ 'Green Chilli':{sun:'high',space:'small',places:['balcony','outdoor']},
+ 'Spring Onion':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},
+ 'Mint':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},
+ 'Coriander':{sun:'partial',space:'small',places:['balcony','outdoor']},
+ 'Fenugreek (Methi)':{sun:'partial',space:'tiny',places:['balcony','outdoor']},
+ 'Ajwain Leaf':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']}
+};
+function recommendPlants(){
+ const place=document.getElementById('place').value;
+ const sun=document.getElementById('sun').value;
+ const space=document.getElementById('space').value;
+ const order={low:0,partial:1,high:2};
+ const size={tiny:0,small:1,medium:2};
+ const matches=getPlants().map(p=>{
+  const trait=plantTraits[p.name];
+  if(!trait||!trait.places.includes(place))return null;
+  let score=0;
+  if(trait.sun===sun)score+=2;
+  else if(Math.abs(order[trait.sun]-order[sun])===1)score+=1;
+  if(size[trait.space]<=size[space])score+=2;
+  else score-=2;
+  return {...p,score,trait};
+ }).filter(Boolean).filter(p=>p.score>=2).sort((a,b)=>b.score-a.score);
+ recommendationBox.innerHTML='';
+ const title=document.createElement('h3');
+ title.textContent=matches.length?'Plants that may suit your space':'No close matches found';
+ recommendationBox.appendChild(title);
+ if(!matches.length){
+  const msg=document.createElement('p');msg.textContent='Try selecting more sunlight or a little more growing space. You can also browse the plant collection above.';recommendationBox.appendChild(msg);return;
+ }
+ const intro=document.createElement('p');intro.className='small';intro.textContent='Suggested starting options based on the conditions you selected. Check the plant care details before buying or planting.';recommendationBox.appendChild(intro);
+ matches.slice(0,6).forEach(p=>{
+  const item=document.createElement('div');item.className='meta';item.style.marginTop='9px';
+  const name=document.createElement('strong');name.textContent=p.name+' · '+p.category;
+  const reason=document.createElement('span');reason.textContent=p.why+' Space: '+p.space+'. Sunlight: '+p.sunlight+'.';
+  item.append(name,reason);recommendationBox.appendChild(item);
+ });
+}
+document.getElementById('recommendBtn').addEventListener('click',recommendPlants);
+
 categorySelect.addEventListener('change',populatePlants);
 plantSelect.addEventListener('change',()=>showPlant(plantSelect.value));
 
