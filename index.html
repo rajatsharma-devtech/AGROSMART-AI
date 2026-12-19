@@ -13,7 +13,13 @@ header h1{margin:0;font-size:27px}header p{margin:7px 0 0;color:#d9eadc}
 nav{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
 nav button{background:#ffffff20;border:1px solid #ffffff70;color:white;padding:11px 18px;border-radius:9px;font-weight:bold}
 nav button.active{background:white;color:var(--green)}
-.tab-panel{display:none}.tab-panel.active{display:block}
+.tab-panel{display:none;opacity:0;transform:translateY(10px)}
+.tab-panel.active{display:block;animation:tabEnter .32s ease both}
+@keyframes tabEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+nav button{transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+nav button:hover{transform:translateY(-2px)}
+nav button.active{box-shadow:0 4px 12px #0002}
+@media(prefers-reduced-motion:reduce){.tab-panel.active,nav button{animation:none;transition:none}}
 .reading-status{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#fff3d7;color:#805600;font-size:12px;font-weight:bold}
 .range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
 .range-card{background:#f5f8f4;border:1px solid var(--line);border-radius:10px;padding:13px}
