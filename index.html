@@ -77,7 +77,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
    <div><label for="sun">Light available in that place</label><select id="sun"><option value="indirect">No direct sunlight: bright indirect daylight</option><option value="low">Low light: around 1–2 hours of daylight</option><option value="partial" selected>Partial sunlight: around 3–5 hours</option><option value="high">Strong direct sunlight: 6+ hours</option></select></div>
    <div><label for="space">Available space</label><select id="space"><option value="tiny">Very small: windowsill / small pot</option><option value="small" selected>Small: a few pots / narrow planter</option><option value="medium">Medium: several pots / larger planter</option></select></div>
   </div>
-  <p class="small">Important: “No direct sunlight” means the room still receives daylight. No plant can grow in complete darkness. If your room has no daylight, choose a suitable grow light first.</p>\n  <button type="button" id="recommendBtn">Find plants for my environment</button>
+  <p class="small">Important: “No direct sunlight” means the room still receives daylight. No plant can grow in complete darkness. If your room has no daylight, choose a suitable grow light first.</p>
+  <button type="button" id="recommendBtn">Find plants for my environment</button>
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
  <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
@@ -143,7 +144,11 @@ const plantTraits={
  'Mint':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},
  'Coriander':{sun:'partial',space:'small',places:['balcony','outdoor']},
  'Fenugreek (Methi)':{sun:'partial',space:'tiny',places:['balcony','outdoor']},
- 'Ajwain Leaf':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},\n 'Snake Plant':{sun:'low',space:'small',places:['indoor']},\n 'Pothos (Money Plant)':{sun:'indirect',space:'tiny',places:['indoor']},\n 'ZZ Plant':{sun:'low',space:'small',places:['indoor']},\n 'Spider Plant':{sun:'indirect',space:'small',places:['indoor']}
+ 'Ajwain Leaf':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},
+ 'Snake Plant':{sun:'low',space:'small',places:['indoor']},
+ 'Pothos (Money Plant)':{sun:'indirect',space:'tiny',places:['indoor']},
+ 'ZZ Plant':{sun:'low',space:'small',places:['indoor']},
+ 'Spider Plant':{sun:'indirect',space:'small',places:['indoor']}
 };
 function recommendPlants(){
  const place=document.getElementById('place').value;
