@@ -10,7 +10,10 @@
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#183322}
 header{background:linear-gradient(120deg,#123c24,#267044);color:white;padding:25px max(6%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{margin:0;font-size:27px}header p{margin:7px 0 0;color:#d9eadc}
-nav{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px}
+.theme-area{position:relative;margin-top:0;flex-shrink:0}
+@media(max-width:520px){.nav-row{align-items:flex-start;flex-direction:column}.theme-area{align-self:flex-end}}
 nav button{background:#ffffff20;border:1px solid #ffffff70;color:white;padding:11px 18px;border-radius:9px;font-weight:bold}
 nav button.active{background:white;color:var(--green)}
 .tab-panel{display:none;opacity:0;transform:translateY(10px)}
@@ -75,21 +78,22 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
 <header>
  <div><h1>🌱 AGROSMART AI</h1><p>Smart monitoring for small-space home gardening</p></div>
  <span class="pill" id="connection">Checking sensor bridge…</span>
- <nav aria-label="Main navigation">
-  <button type="button" class="active" data-tab="homeTab">🏠 Home</button>
-  <button type="button" data-tab="aiTab">🤖 AI Segment</button>
- </nav>
-</header>
-<main>
- <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div>
-  <div class="theme-area">
+ <div class="nav-row">
+  <nav aria-label="Main navigation">
+   <button type="button" class="active" data-tab="homeTab">🏠 Home</button>
+   <button type="button" data-tab="aiTab">🤖 AI Segment</button>
+  </nav>
+    <div class="theme-area">
    <button type="button" class="theme-trigger" id="themeTrigger" aria-expanded="false" aria-controls="themePopup">🎨 Appearance</button>
    <div class="theme-popup" id="themePopup" role="menu" aria-label="Choose website theme">
     <button type="button" role="menuitem" data-theme-choice="light">☀️ Light theme</button>
     <button type="button" role="menuitem" data-theme-choice="dark">🌙 Dark theme</button>
    </div>
   </div>
- </section>
+ </div>
+</header>
+<main>
+ <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
 
  <div id="homeTab" class="tab-panel active">
  <section class="status" style="border-left:5px solid #267044">
