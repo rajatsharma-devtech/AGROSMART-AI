@@ -65,6 +65,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
  <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
 
  <div id="homeTab" class="tab-panel active">
+ <section class="status" style="border-left:5px solid #267044">
+  <h2 style="margin:0 0 8px">🌿 PLANTS SUITABLE FOR CURRENT CONDITIONS</h2>
+  <div id="currentPlantSuitability"><strong>Waiting for verified growing conditions.</strong><p class="small">Your sensor values are currently raw and uncalibrated, so AGROSMART AI cannot safely decide which plants suit the live conditions yet. For now, use the environment matcher in the AI Segment to choose plants based on your sunlight and available space.</p></div>
+ </section>
  <section>
   <h2>📟 Current Sensor Readings</h2>
   <div class="grid">
