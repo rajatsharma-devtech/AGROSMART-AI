@@ -51,7 +51,16 @@ select,input{width:100%;padding:12px;border:1px solid #cbdacb;border-radius:9px;
 .insight{background:#e5f1e6;border-radius:12px;padding:16px;line-height:1.5;margin-top:16px}
 .small{font-size:12px;color:var(--muted)}
 button{background:var(--green2);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+footer{margin-top:36px;background:#14251a;color:#e6f0e8;padding:38px 28px 18px;border-radius:16px 16px 0 0;font-size:14px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:28px;max-width:1100px;margin:0 auto 28px}
+.footer-brand h2{font-size:22px;color:#b8e4bf;margin:0 0 10px}
+.footer-brand p,.footer-col p{line-height:1.6;color:#c4d3c7;margin:7px 0}
+.footer-col h3{font-size:14px;color:#b8e4bf;margin:2px 0 12px}
+.footer-col a{display:block;color:#e6f0e8;text-decoration:none;margin:9px 0;overflow-wrap:anywhere}
+.footer-col a:hover{text-decoration:underline;color:#b8e4bf}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid #3a5140;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#c4d3c7;font-size:12px}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;gap:22px}footer{padding:30px 18px 16px}}
+@media(max-width:420px){.footer-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.controls{grid-template-columns:1fr}header h1{font-size:23px}}
 .theme-area{position:relative;margin-top:12px}
 .theme-trigger{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .25s ease,transform .25s ease}
@@ -141,7 +150,36 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
  </div>
- <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
+ <footer>
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <h2>AGROSMART AI</h2>
+    <p>Smart Gardening, Powered by Intelligence.</p>
+    <p>Making small-space gardening easier through plant guidance and smart environmental monitoring.</p>
+   </div>
+   <div class="footer-col">
+    <h3>QUICK LINKS</h3>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Home</a>
+    <a href="#aiSegment" onclick="document.querySelector('[data-tab=aiSegment]')?.click();return false;">AI Segment</a>
+    <a href="#sensorReadings" onclick="document.querySelector('[data-tab=home]')?.click();return false;">Live Monitoring</a>
+   </div>
+   <div class="footer-col">
+    <h3>PROJECT CREDITS</h3>
+    <p><strong>Created by</strong><br>Rajat Sharma &amp; Ojas Tandon</p>
+    <p><strong>Team</strong><br>Team-RSOT</p>
+    <p><strong>Institution</strong><br>N.K. Bagrodia Public School, Sector 4, Dwarka</p>
+   </div>
+   <div class="footer-col">
+    <h3>CONTACT</h3>
+    <a href="mailto:agrosmart@gmail.com">✉ agrosmart@gmail.com</a>
+    <p>For project-related queries and feedback.</p>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© 2026 AGROSMART AI. All rights reserved.</span>
+   <span>Student smart-gardening prototype · Growing smarter, one plant at a time.</span>
+  </div>
+ </footer>
 </main>
 <script>
 let plantGroups=[];
