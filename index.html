@@ -1,56 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AGROSMART AI | Smart Farming Dashboard</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7f1;color:#183322}
-    header{background:#174b2b;color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-    header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#d5ead9}
-    main{max-width:1100px;margin:28px auto;padding:0 18px}
-    .status{background:white;border:1px solid #dce8dc;border-radius:12px;padding:16px;margin-bottom:18px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-    .card{background:white;border:1px solid #dce8dc;border-radius:14px;padding:20px;box-shadow:0 3px 12px #163b1b0b}
-    .card h2{font-size:15px;color:#52715a;margin:0 0 12px}.value{font-size:30px;font-weight:700;color:#174b2b}
-    .unit{font-size:13px;color:#718477}.note{font-size:12px;color:#78877b;margin-top:9px}
-    .insight{margin-top:18px;background:#e4f1e5;border-radius:12px;padding:18px;line-height:1.5}
-    button{background:#176334;color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}
-    footer{text-align:center;color:#718477;font-size:12px;padding:28px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGROSMART AI | Home Growing Assistant</title>
+<style>
+:root{--green:#174b2b;--green2:#267044;--bg:#f3f7f1;--muted:#68796d;--line:#dce8dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#183322}
+header{background:linear-gradient(120deg,#123c24,#267044);color:white;padding:25px max(6%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:27px}header p{margin:7px 0 0;color:#d9eadc}
+.pill{border:1px solid #ffffff55;border-radius:30px;padding:9px 13px;font-size:13px}
+main{max-width:1120px;margin:27px auto;padding:0 18px}
+h2{margin:0 0 12px;font-size:20px}
+.section{margin-top:27px}
+.status,.card,.plant-panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #163b1b0b}
+.status{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card h3{font-size:14px;color:#52715a;margin:0 0 10px}
+.value{font-size:28px;font-weight:700;color:var(--green)}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.tag{display:inline-block;background:#e7f2e8;color:#27613a;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px 4px 3px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+label{display:block;font-size:13px;font-weight:bold;color:#48634e;margin-bottom:6px}
+select,input{width:100%;padding:12px;border:1px solid #cbdacb;border-radius:9px;background:white;color:#183322;font-size:15px}
+.plant-panel{margin-top:14px;line-height:1.55}
+.plant-panel h3{font-size:22px;margin:0 0 8px;color:var(--green)}
+.plant-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:15px 0}
+.meta{background:#f4f8f3;border-radius:9px;padding:12px}
+.meta strong{display:block;font-size:12px;color:#607365;margin-bottom:5px}
+.meta span{font-size:14px}
+.insight{background:#e5f1e6;border-radius:12px;padding:16px;line-height:1.5;margin-top:16px}
+.small{font-size:12px;color:var(--muted)}
+button{background:var(--green2);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+@media(max-width:600px){.controls{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>
 </head>
 <body>
-<header><div><h1>🌱 AGROSMART AI</h1><p>Intelligent monitoring for smarter farming</p></div><span id="connection">Waiting for sensor bridge…</span></header>
+<header>
+ <div><h1>🌱 AGROSMART AI</h1><p>Smart monitoring for small-space home gardening</p></div>
+ <span class="pill" id="connection">Checking sensor bridge…</span>
+</header>
 <main>
-  <section class="status"><strong>System status:</strong> <span id="status">Not connected</span><br><small>Connect the local Python sensor bridge to display live readings.</small></section>
-  <section class="grid">
-    <article class="card"><h2>pH SENSOR (RAW)</h2><div class="value" id="ph">--</div><div class="note">Uncalibrated raw reading — not a valid pH value yet.</div></article>
-    <article class="card"><h2>WATER SENSOR</h2><div class="value" id="water">--</div><div class="note">Raw sensor output; meaning needs verification.</div></article>
-    <article class="card"><h2>LIGHT SENSOR (RAW)</h2><div class="value" id="light">--</div><div class="note">Raw reading; not converted to lux.</div></article>
-    <article class="card"><h2>TEMPERATURE (RAW)</h2><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
-  </section>
-  <section class="insight"><h2>🌿 Farming insight</h2><p id="insight">Live readings will appear here when the sensor bridge is connected. Calibrate and verify sensors before using readings for crop decisions.</p></section>
-  <p><button onclick="refreshData()">Refresh readings</button></p>
+ <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
+
+ <section>
+  <h2>Live sensor monitoring</h2>
+  <div class="grid">
+   <article class="card"><h3>pH SENSOR</h3><div class="value" id="ph">--</div><div class="note">Calibration required. This is not an actual pH value.</div></article>
+   <article class="card"><h3>WATER SENSOR</h3><div class="value" id="water">--</div><div class="note">Raw output; wet/dry meaning needs verification.</div></article>
+   <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="note">Raw light reading; not lux or a percentage.</div></article>
+   <article class="card"><h3>TEMPERATURE SENSOR</h3><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
+  </div>
+  <div class="insight"><strong>Sensor note</strong><div id="insight">Waiting for readings. Until the sensors are calibrated and their units verified, do not use these values to decide whether a plant needs water or sunlight.</div></div>
+ </section>
+
+ <section class="section">
+  <h2>🌿 Plant recommendation centre</h2>
+  <p class="small">Browse compact ornamental plants, fruits, vegetables and herbs suitable for pots, balconies and small growing spaces.</p>
+  <div class="controls">
+   <div><label for="category">Plant category</label><select id="category"><option value="all">All categories</option></select></div>
+   <div><label for="plant">Select a plant</label><select id="plant"><option value="">Loading plant collection…</option></select></div>
+  </div>
+  <div class="plant-panel" id="plantDetails">
+   <h3>Loading your plant collection…</h3>
+   <p class="small">Plant profiles are being loaded from crops.json.</p>
+  </div>
+ </section>
+ <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
 </main>
-<footer>AGROSMART AI • Student smart-farming prototype • Sensor readings are experimental</footer>
 <script>
-async function refreshData(){
-  try{
-    const response=await fetch('http://127.0.0.1:5000/data',{cache:'no-store'});
-    if(!response.ok) throw new Error('Bridge unavailable');
-    const d=await response.json();
-    document.getElementById('ph').textContent=d.ph_raw ?? '--';
-    document.getElementById('water').textContent=d.water ?? '--';
-    document.getElementById('light').textContent=d.light_raw ?? '--';
-    document.getElementById('temperature').textContent=d.temperature_raw ?? '--';
-    document.getElementById('status').textContent='Connected — data received';
-    document.getElementById('connection').textContent='🟢 Sensor bridge connected';
-    document.getElementById('insight').textContent='Readings received. pH is currently uncalibrated and the temperature, light and water values are raw; verify sensor calibration and units before making farming recommendations.';
-  }catch(e){
-    document.getElementById('status').textContent='Waiting for local Python bridge';
-    document.getElementById('connection').textContent='⚪ Not connected';
-  }
+let plantGroups=[];
+const categorySelect=document.getElementById('category');
+const plantSelect=document.getElementById('plant');
+const details=document.getElementById('plantDetails');
+
+function getPlants(){
+ return plantGroups.flatMap(group=>group.plants.map(plant=>({...plant,category:group.name})));
 }
+function populateCategories(){
+ plantGroups.forEach(group=>{
+  const option=document.createElement('option');
+  option.value=group.name;option.textContent=group.name;
+  categorySelect.appendChild(option);
+ });
+}
+function populatePlants(){
+ const selected=categorySelect.value;
+ const plants=getPlants().filter(p=>selected==='all'||p.category===selected);
+ plantSelect.innerHTML='';
+ plants.forEach(plant=>{
+  const option=document.createElement('option');
+  option.value=plant.name;option.textContent=plant.name;
+  plantSelect.appendChild(option);
+ });
+ if(plants.length){plantSelect.value=plants[0].name;showPlant(plants[0].name);}
+ else{details.textContent='No plants found in this category.';}
+}
+function showPlant(name){
+ const plant=getPlants().find(p=>p.name===name);
+ if(!plant)return;
+ details.innerHTML='';
+ const heading=document.createElement('h3');heading.textContent=plant.name;
+ const category=document.createElement('span');category.className='tag';category.textContent=plant.category;
+ const type=document.createElement('span');type.className='tag';type.textContent=plant.type;
+ const why=document.createElement('p');why.textContent=plant.why;
+ const meta=document.createElement('div');meta.className='plant-meta';
+ [['Space needed',plant.space],['Sunlight',plant.sunlight],['Care level',plant.care]].forEach(([label,value])=>{
+  const box=document.createElement('div');box.className='meta';
+  const strong=document.createElement('strong');strong.textContent=label;
+  const span=document.createElement('span');span.textContent=value;
+  box.append(strong,span);meta.appendChild(box);
+ });
+ details.append(heading,category,type,why,meta);
+}
+categorySelect.addEventListener('change',populatePlants);
+plantSelect.addEventListener('change',()=>showPlant(plantSelect.value));
+
+async function loadPlants(){
+ try{
+  const response=await fetch('./crops.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Could not load crop profiles');
+  const data=await response.json();
+  plantGroups=data.categories||[];
+  populateCategories();populatePlants();
+ }catch(error){
+  details.textContent='Plant collection could not be loaded. Please check that crops.json is present in the GitHub repository.';
+  plantSelect.innerHTML='<option>Plant data unavailable</option>';
+ }
+}
+async function refreshData(){
+ try{
+  const response=await fetch('http://127.0.0.1:5000/data',{cache:'no-store'});
+  if(!response.ok)throw new Error('Bridge unavailable');
+  const d=await response.json();
+  document.getElementById('ph').textContent=d.ph_raw??'--';
+  document.getElementById('water').textContent=d.water??'--';
+  document.getElementById('light').textContent=d.light_raw??'--';
+  document.getElementById('temperature').textContent=d.temperature_raw??'--';
+  document.getElementById('status').textContent='Connected — receiving sensor data';
+  document.getElementById('connection').textContent='🟢 Local bridge connected';
+ }catch(error){
+  document.getElementById('status').textContent='Local sensor bridge not reachable from this browser';
+  document.getElementById('connection').textContent='⚪ Bridge unavailable';
+ }
+}
+loadPlants();
 refreshData();
 setInterval(refreshData,2000);
 </script>
