@@ -10,6 +10,15 @@
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#183322}
 header{background:linear-gradient(120deg,#123c24,#267044);color:white;padding:25px max(6%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{margin:0;font-size:27px}header p{margin:7px 0 0;color:#d9eadc}
+nav{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
+nav button{background:#ffffff20;border:1px solid #ffffff70;color:white;padding:11px 18px;border-radius:9px;font-weight:bold}
+nav button.active{background:white;color:var(--green)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.reading-status{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#fff3d7;color:#805600;font-size:12px;font-weight:bold}
+.range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.range-card{background:#f5f8f4;border:1px solid var(--line);border-radius:10px;padding:13px}
+.range-card strong{display:block;margin-bottom:6px;color:var(--green)}
+.range-card p{font-size:13px;line-height:1.45;margin:0;color:#536457}
 .pill{border:1px solid #ffffff55;border-radius:30px;padding:9px 13px;font-size:13px}
 main{max-width:1120px;margin:27px auto;padding:0 18px}
 h2{margin:0 0 12px;font-size:20px}
@@ -41,10 +50,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
 <header>
  <div><h1>🌱 AGROSMART AI</h1><p>Smart monitoring for small-space home gardening</p></div>
  <span class="pill" id="connection">Checking sensor bridge…</span>
+ <nav aria-label="Main navigation">
+  <button type="button" class="active" data-tab="homeTab">🏠 Home</button>
+  <button type="button" data-tab="aiTab">🤖 AI Segment</button>
+ </nav>
 </header>
 <main>
  <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
 
+ <div id="homeTab" class="tab-panel active">
  <section>
   <h2>📟 Current Sensor Readings</h2>
   <div class="grid">
@@ -53,9 +67,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
    <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="note">Raw light reading; not lux or a percentage.</div></article>
    <article class="card"><h3>TEMPERATURE SENSOR</h3><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
   </div>
-  <div class="insight"><strong>Sensor note</strong><div id="insight">Waiting for readings. Until the sensors are calibrated and their units verified, do not use these values to decide whether a plant needs water or sunlight.</div></div>
+  <div class="insight"><strong>How to read these values</strong><div id="insight">Waiting for readings. Raw values are displayed for testing; they are not yet reliable measurements for plant-care decisions.</div></div>
  </section>
+ <section class="section">
+  <h2>📏 Good / Bad Reading Reference</h2>
+  <p class="small">These are general growing references, not yet automatic pass/fail limits for your sensor. Actual needs vary by plant, season and growing medium.</p>
+  <div class="range-grid">
+   <div class="range-card"><strong>Soil pH</strong><p>Generally suitable for many home plants: <b>5.5–7.0</b>.<br>Below 5.5: acidic. Above 7.0: alkaline. Some plants prefer different ranges.</p><span class="reading-status">Sensor calibration pending</span></div>
+   <div class="range-card"><strong>Air temperature</strong><p>Broad comfortable reference for many common home plants: <b>18–30 °C</b>.<br>Below 18 °C: cool for many tropical plants. Above 30 °C: heat stress may occur, depending on species.</p><span class="reading-status">Unit / calibration pending</span></div>
+   <div class="range-card"><strong>Light</strong><p>There is no single good/bad number for all plants. Low-light foliage plants and fruiting vegetables have very different needs. Use each plant's sunlight guide.</p><span class="reading-status">Lux calibration pending</span></div>
+   <div class="range-card"><strong>Water level / moisture</strong><p>There is no universal raw-value range. The sensor's output must first be identified and tested to determine what wet and dry readings mean.</p><span class="reading-status">Sensor meaning pending</span></div>
+  </div>
+  <div class="insight"><strong>Calibration warning</strong><div>Do not label the current raw values as good or bad yet. The pH reading is not a real pH value, light is not measured in lux, temperature units are unverified, and water output has not been mapped to wet/dry conditions. After calibration, this Home page can show a live green / amber / red status.</div></div>
+ </section>
+ </div>
 
+ <div id="aiTab" class="tab-panel">
  <section class="section">
   <h2>🤖 AGROSMART AI — Plant Intelligence</h2>
   <p class="small">Browse compact ornamental plants, fruits, vegetables and herbs suitable for pots, balconies and small growing spaces.</p>
@@ -81,6 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
   <button type="button" id="recommendBtn">Find plants for my environment</button>
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
+ </div>
  <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
 </main>
 <script>
@@ -182,6 +210,15 @@ function recommendPlants(){
  });
 }
 document.getElementById('recommendBtn').addEventListener('click',recommendPlants);
+
+document.querySelectorAll('nav button[data-tab]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById(button.dataset.tab).classList.add('active');
+ });
+});
 
 categorySelect.addEventListener('change',populatePlants);
 plantSelect.addEventListener('change',()=>showPlant(plantSelect.value));
