@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
  <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
 
  <section>
-  <h2>Live sensor monitoring</h2>
+  <h2>📟 Current Sensor Readings</h2>
   <div class="grid">
    <article class="card"><h3>pH SENSOR</h3><div class="value" id="ph">--</div><div class="note">Calibration required. This is not an actual pH value.</div></article>
    <article class="card"><h3>WATER SENSOR</h3><div class="value" id="water">--</div><div class="note">Raw output; wet/dry meaning needs verification.</div></article>
@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
  </section>
 
  <section class="section">
-  <h2>🌿 Plant recommendation centre</h2>
+  <h2>🤖 AGROSMART AI — Plant Intelligence</h2>
   <p class="small">Browse compact ornamental plants, fruits, vegetables and herbs suitable for pots, balconies and small growing spaces.</p>
   <div class="controls">
    <div><label for="category">Plant category</label><select id="category"><option value="all">All categories</option></select></div>
@@ -71,13 +71,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
 
  <section class="section">
   <h2>✨ Find plants for your existing space</h2>
-  <p class="small">Describe the place where you want to grow plants. AGROSMART AI will match it with the plant collection. These are starter rule-based suggestions; sensor readings are not yet calibrated for automatic matching.</p>
+  <p class="small">Tell the assistant about your existing room, balcony or garden. It will suggest plants that are a reasonable match. This prototype currently uses starter rules, not a trained AI model, and does not use uncalibrated sensor values.</p>
   <div class="controls">
-   <div><label for="place">Where will the plant be kept?</label><select id="place"><option value="balcony">Balcony / terrace</option><option value="indoor">Inside home, near a bright window</option><option value="outdoor">Outdoor garden / open area</option></select></div>
-   <div><label for="sun">Daily direct sunlight</label><select id="sun"><option value="low">Low: 1–2 hours</option><option value="partial" selected>Partial: 3–5 hours</option><option value="high">Strong: 6+ hours</option></select></div>
+   <div><label for="place">Where will the plant be kept?</label><select id="place"><option value="balcony">Balcony / terrace</option><option value="indoor">Indoor room / near a window</option><option value="outdoor">Outdoor garden / open area</option></select></div>
+   <div><label for="sun">Light available in that place</label><select id="sun"><option value="indirect">No direct sunlight: bright indirect daylight</option><option value="low">Low light: around 1–2 hours of daylight</option><option value="partial" selected>Partial sunlight: around 3–5 hours</option><option value="high">Strong direct sunlight: 6+ hours</option></select></div>
    <div><label for="space">Available space</label><select id="space"><option value="tiny">Very small: windowsill / small pot</option><option value="small" selected>Small: a few pots / narrow planter</option><option value="medium">Medium: several pots / larger planter</option></select></div>
   </div>
-  <button type="button" id="recommendBtn">Suggest plants for my space</button>
+  <p class="small">Important: “No direct sunlight” means the room still receives daylight. No plant can grow in complete darkness. If your room has no daylight, choose a suitable grow light first.</p>\n  <button type="button" id="recommendBtn">Find plants for my environment</button>
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
  <footer>AGROSMART AI • Student smart-gardening prototype • Verify local growing conditions before planting</footer>
@@ -143,13 +143,13 @@ const plantTraits={
  'Mint':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},
  'Coriander':{sun:'partial',space:'small',places:['balcony','outdoor']},
  'Fenugreek (Methi)':{sun:'partial',space:'tiny',places:['balcony','outdoor']},
- 'Ajwain Leaf':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']}
+ 'Ajwain Leaf':{sun:'partial',space:'tiny',places:['indoor','balcony','outdoor']},\n 'Snake Plant':{sun:'low',space:'small',places:['indoor']},\n 'Pothos (Money Plant)':{sun:'indirect',space:'tiny',places:['indoor']},\n 'ZZ Plant':{sun:'low',space:'small',places:['indoor']},\n 'Spider Plant':{sun:'indirect',space:'small',places:['indoor']}
 };
 function recommendPlants(){
  const place=document.getElementById('place').value;
  const sun=document.getElementById('sun').value;
  const space=document.getElementById('space').value;
- const order={low:0,partial:1,high:2};
+ const order={indirect:0,low:1,partial:2,high:3};
  const size={tiny:0,small:1,medium:2};
  const matches=getPlants().map(p=>{
   const trait=plantTraits[p.name];
@@ -166,7 +166,7 @@ function recommendPlants(){
  title.textContent=matches.length?'Plants that may suit your space':'No close matches found';
  recommendationBox.appendChild(title);
  if(!matches.length){
-  const msg=document.createElement('p');msg.textContent='Try selecting more sunlight or a little more growing space. You can also browse the plant collection above.';recommendationBox.appendChild(msg);return;
+  const msg=document.createElement('p');msg.textContent='Try another light or space option. For very dark rooms with no daylight, use an appropriate grow light; plants cannot grow in complete darkness. You can also browse the plant collection above.';recommendationBox.appendChild(msg);return;
  }
  const intro=document.createElement('p');intro.className='small';intro.textContent='Suggested starting options based on the conditions you selected. Check the plant care details before buying or planting.';recommendationBox.appendChild(intro);
  matches.slice(0,6).forEach(p=>{
