@@ -1,0 +1,138 @@
+{
+  "title": "Small-Space Home Growing",
+  "note": "Starter growing profiles for container and balcony gardening. Check local season, sunlight and container size before planting. Sensor readings are not yet calibrated and are not used to make crop decisions.",
+  "categories": [
+    {
+      "name": "Aesthetic plants",
+      "plants": [
+        {
+          "name": "Marigold",
+          "type": "Flowering plant",
+          "space": "Small to medium pot",
+          "sunlight": "Around 5–6 hours of direct sun",
+          "care": "Easy",
+          "why": "Bright flowers; useful for adding colour to a balcony."
+        },
+        {
+          "name": "Portulaca (Moss Rose)",
+          "type": "Flowering succulent",
+          "space": "Shallow pot or planter",
+          "sunlight": "Full sun",
+          "care": "Easy",
+          "why": "Colourful flowers and handles warm, sunny conditions."
+        },
+        {
+          "name": "Tulsi (Holy Basil)",
+          "type": "Aromatic plant",
+          "space": "Medium pot",
+          "sunlight": "About 4–6 hours of sun",
+          "care": "Easy",
+          "why": "Attractive aromatic foliage and useful leaves."
+        }
+      ]
+    },
+    {
+      "name": "Fruits",
+      "plants": [
+        {
+          "name": "Strawberry",
+          "type": "Small fruit",
+          "space": "Hanging basket or shallow planter",
+          "sunlight": "About 4–6 hours of sun",
+          "care": "Moderate",
+          "why": "Compact plant; best grown in the cool season in much of North India."
+        },
+        {
+          "name": "Dwarf Lemon",
+          "type": "Citrus fruit",
+          "space": "Large, deep container",
+          "sunlight": "At least 6 hours of sun",
+          "care": "Moderate",
+          "why": "Evergreen-looking foliage and fragrant flowers; needs more space than herbs."
+        }
+      ]
+    },
+    {
+      "name": "Vegetables",
+      "plants": [
+        {
+          "name": "Cherry Tomato",
+          "type": "Fruit vegetable",
+          "space": "Medium pot with support",
+          "sunlight": "6–8 hours of sun",
+          "care": "Moderate",
+          "why": "Good container crop with colourful fruits."
+        },
+        {
+          "name": "Spinach",
+          "type": "Leafy vegetable",
+          "space": "Shallow, wide planter",
+          "sunlight": "Partial sun to gentle sun",
+          "care": "Easy",
+          "why": "Fast-growing leafy crop; prefers cooler weather."
+        },
+        {
+          "name": "Radish",
+          "type": "Root vegetable",
+          "space": "Deep planter",
+          "sunlight": "Around 4–6 hours of sun",
+          "care": "Easy",
+          "why": "Relatively quick crop; needs loose soil and enough depth."
+        },
+        {
+          "name": "Green Chilli",
+          "type": "Vegetable",
+          "space": "Medium pot",
+          "sunlight": "About 5–6 hours of sun",
+          "care": "Easy to moderate",
+          "why": "Compact plant that can produce repeatedly in suitable conditions."
+        },
+        {
+          "name": "Spring Onion",
+          "type": "Leafy allium",
+          "space": "Shallow planter",
+          "sunlight": "About 4–6 hours of sun",
+          "care": "Easy",
+          "why": "Compact and useful for repeated leaf harvests."
+        }
+      ]
+    },
+    {
+      "name": "Spices and herbs",
+      "plants": [
+        {
+          "name": "Mint",
+          "type": "Herb",
+          "space": "Small to medium pot; grow separately",
+          "sunlight": "Partial sun",
+          "care": "Easy",
+          "why": "Fast-growing and suitable for regular leaf harvesting."
+        },
+        {
+          "name": "Coriander",
+          "type": "Herb",
+          "space": "Shallow, wide planter",
+          "sunlight": "Gentle sun or partial sun",
+          "care": "Easy",
+          "why": "Compact leafy herb; grows best in cooler weather."
+        },
+        {
+          "name": "Fenugreek (Methi)",
+          "type": "Leafy herb",
+          "space": "Shallow planter",
+          "sunlight": "About 3–5 hours of sun",
+          "care": "Easy",
+          "why": "Quick-growing leafy crop for small containers."
+        },
+        {
+          "name": "Ajwain Leaf",
+          "type": "Aromatic herb",
+          "space": "Small to medium pot",
+          "sunlight": "Bright light or partial sun",
+          "care": "Easy",
+          "why": "Decorative fleshy leaves with an aromatic flavour."
+        }
+      ]
+    }
+  ]
+}
