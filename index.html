@@ -50,6 +50,25 @@ select,input{width:100%;padding:12px;border:1px solid #cbdacb;border-radius:9px;
 button{background:var(--green2);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
 @media(max-width:600px){.controls{grid-template-columns:1fr}header h1{font-size:23px}}
+.theme-area{position:relative;margin-top:12px}
+.theme-trigger{display:inline-flex;align-items:center;gap:8px}
+.theme-popup{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:20;min-width:170px;background:white;color:#183322;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 10px 28px #0002}
+.theme-popup.open{display:grid;gap:6px}
+.theme-popup button{width:100%;text-align:left;background:#f0f5ef;color:#183322}
+.theme-popup button:hover{background:#dcebdd}
+body[data-theme="dark"]{--bg:#101a14;--muted:#a7b8aa;--line:#304638;background:var(--bg);color:#e5f0e7}
+body[data-theme="dark"] .status,body[data-theme="dark"] .card,body[data-theme="dark"] .plant-panel{background:#1a2a20;color:#e5f0e7;border-color:var(--line);box-shadow:0 3px 12px #0003}
+body[data-theme="dark"] .range-card,body[data-theme="dark"] .meta{background:#223629;color:#e5f0e7;border-color:#395440}
+body[data-theme="dark"] .range-card strong,body[data-theme="dark"] .plant-panel h3,body[data-theme="dark"] .value{color:#a8ddb2}
+body[data-theme="dark"] .range-card p,body[data-theme="dark"] label,body[data-theme="dark"] .card h3{color:#b8cdbb}
+body[data-theme="dark"] select,body[data-theme="dark"] input{background:#17251b;color:#e5f0e7;border-color:#49634e}
+body[data-theme="dark"] .insight{background:#263e2c;color:#e5f0e7}
+body[data-theme="dark"] .tag{background:#294b32;color:#c8f0ce}
+body[data-theme="dark"] .theme-popup{background:#1a2a20;color:#e5f0e7;border-color:#49634e}
+body[data-theme="dark"] .theme-popup button{background:#263e2c;color:#e5f0e7}
+body[data-theme="dark"] .theme-popup button:hover{background:#34543b}
+body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
+
 </style>
 </head>
 <body>
@@ -62,7 +81,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
  </nav>
 </header>
 <main>
- <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div></section>
+ <section class="status"><strong>System status:</strong> <span id="status">Checking local sensor bridge</span><div class="small">Live readings are received from the Arduino through your laptop's Python bridge.</div>
+  <div class="theme-area">
+   <button type="button" class="theme-trigger" id="themeTrigger" aria-expanded="false" aria-controls="themePopup">🎨 Appearance</button>
+   <div class="theme-popup" id="themePopup" role="menu" aria-label="Choose website theme">
+    <button type="button" role="menuitem" data-theme-choice="light">☀️ Light theme</button>
+    <button type="button" role="menuitem" data-theme-choice="dark">🌙 Dark theme</button>
+   </div>
+  </div>
+ </section>
 
  <div id="homeTab" class="tab-panel active">
  <section class="status" style="border-left:5px solid #267044">
@@ -123,6 +150,32 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
 </main>
 <script>
 let plantGroups=[];
+const themeTrigger=document.getElementById('themeTrigger');
+const themePopup=document.getElementById('themePopup');
+function setTheme(theme){
+ document.body.dataset.theme=theme;
+ try{localStorage.setItem('agrosmart-theme',theme);}catch(error){}
+ themeTrigger.textContent=theme==='dark'?'🌙 Appearance: Dark':'☀️ Appearance: Light';
+ themePopup.classList.remove('open');
+ themeTrigger.setAttribute('aria-expanded','false');
+}
+let savedTheme='light';
+try{savedTheme=localStorage.getItem('agrosmart-theme')||'light';}catch(error){}
+setTheme(savedTheme==='dark'?'dark':'light');
+themeTrigger.addEventListener('click',()=>{
+ const open=!themePopup.classList.contains('open');
+ themePopup.classList.toggle('open',open);
+ themeTrigger.setAttribute('aria-expanded',String(open));
+});
+themePopup.querySelectorAll('[data-theme-choice]').forEach(button=>{
+ button.addEventListener('click',()=>setTheme(button.dataset.themeChoice));
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.theme-area')){
+  themePopup.classList.remove('open');
+  themeTrigger.setAttribute('aria-expanded','false');
+ }
+});
 const categorySelect=document.getElementById('category');
 const plantSelect=document.getElementById('plant');
 const details=document.getElementById('plantDetails');
