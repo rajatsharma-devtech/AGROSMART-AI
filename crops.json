@@ -1,6 +1,6 @@
 {
   "title": "Small-Space Home Growing",
-  "note": "Starter growing profiles for container and home gardening. Low-light plants still need some natural or suitable artificial light; no plant can grow in complete darkness. Check local season, sunlight and container size before planting. Sensor readings are not yet calibrated and are not used to make crop decisions.",
+  "note": "Starter growing profiles for container and home gardening. Low-light plants still need some natural or suitable artificial light; no plant can grow in complete darkness. The environment matcher includes a separate “No sunlight at all” option and will correctly return no plant matches for complete darkness. Check local season, sunlight and container size before planting. Sensor readings are not yet calibrated and are not used to make crop decisions.",
   "categories": [
     {
       "name": "Aesthetic plants",
