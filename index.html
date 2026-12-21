@@ -142,10 +142,10 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
   <p class="small">Tell the assistant about your existing room, balcony or garden. It will suggest plants that are a reasonable match. This prototype currently uses starter rules, not a trained AI model, and does not use uncalibrated sensor values.</p>
   <div class="controls">
    <div><label for="place">Where will the plant be kept?</label><select id="place"><option value="balcony">Balcony / terrace</option><option value="indoor">Indoor room / near a window</option><option value="outdoor">Outdoor garden / open area</option></select></div>
-   <div><label for="sun">Light available in that place</label><select id="sun"><option value="indirect">No direct sunlight: bright indirect daylight</option><option value="low">Low light: around 1–2 hours of daylight</option><option value="partial" selected>Partial sunlight: around 3–5 hours</option><option value="high">Strong direct sunlight: 6+ hours</option></select></div>
+   <div><label for="sun">Light available in that place</label><select id="sun"><option value="none">No sunlight at all: complete darkness</option><option value="indirect">No direct sunlight: bright indirect daylight</option><option value="low">Low light: around 1–2 hours of daylight</option><option value="partial" selected>Partial sunlight: around 3–5 hours</option><option value="high">Strong direct sunlight: 6+ hours</option></select></div>
    <div><label for="space">Available space</label><select id="space"><option value="tiny">Very small: windowsill / small pot</option><option value="small" selected>Small: a few pots / narrow planter</option><option value="medium">Medium: several pots / larger planter</option></select></div>
   </div>
-  <p class="small">Important: “No direct sunlight” means the room still receives daylight. No plant can grow in complete darkness. If your room has no daylight, choose a suitable grow light first.</p>
+  <p class="small">Important: “No direct sunlight” still means the room receives daylight. “No sunlight at all” means complete darkness: no living plant can grow there. For that situation, the matcher will not recommend a plant; install a suitable grow light before choosing plants.</p>
   <button type="button" id="recommendBtn">Find plants for my environment</button>
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
@@ -266,11 +266,11 @@ function recommendPlants(){
  const place=document.getElementById('place').value;
  const sun=document.getElementById('sun').value;
  const space=document.getElementById('space').value;
- const order={indirect:0,low:1,partial:2,high:3};
+ const order={none:-1,indirect:0,low:1,partial:2,high:3};
  const size={tiny:0,small:1,medium:2};
  const matches=getPlants().map(p=>{
   const trait=plantTraits[p.name];
-  if(!trait||!trait.places.includes(place))return null;
+  if(sun==='none'||!trait||!trait.places.includes(place))return null;
   let score=0;
   if(trait.sun===sun)score+=2;
   else if(Math.abs(order[trait.sun]-order[sun])===1)score+=1;
@@ -283,7 +283,7 @@ function recommendPlants(){
  title.textContent=matches.length?'Plants that may suit your space':'No close matches found';
  recommendationBox.appendChild(title);
  if(!matches.length){
-  const msg=document.createElement('p');msg.textContent='Try another light or space option. For very dark rooms with no daylight, use an appropriate grow light; plants cannot grow in complete darkness. You can also browse the plant collection above.';recommendationBox.appendChild(msg);return;
+  const msg=document.createElement('p');msg.textContent=sun==='none'?'No plant can grow in complete darkness. Add a suitable full-spectrum grow light (or move the plant to a place with daylight), then select the light level available. Low-light plants still need some light.':'Try another light or space option. You can also browse the plant collection above.';recommendationBox.appendChild(msg);return;
  }
  const intro=document.createElement('p');intro.className='small';intro.textContent='Suggested starting options based on the conditions you selected. Check the plant care details before buying or planting.';recommendationBox.appendChild(intro);
  matches.slice(0,6).forEach(p=>{
