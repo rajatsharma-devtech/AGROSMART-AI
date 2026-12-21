@@ -149,6 +149,13 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
   <button type="button" id="recommendBtn">Find plants for my environment</button>
   <div class="plant-panel" id="recommendations" aria-live="polite"><h3>Your plant matches will appear here</h3><p class="small">Choose your environment and press the button.</p></div>
  </section>
+
+ <section class="section">
+  <h2>🍅 Build My Mini Home Farm</h2>
+  <p class="small">Get a separate fruit-and-vegetable growing plan for your selected location, light level and available space above. This planner only includes edible fruit and vegetable crops, not ornamental plants or herbs.</p>
+  <button type="button" id="farmPlanBtn">Create my mini farm plan</button>
+  <div class="plant-panel" id="farmPlan" aria-live="polite"><h3>Your mini farm plan will appear here</h3><p class="small">Set your conditions in “Find plants for your existing space”, then create your plan.</p></div>
+ </section>
  </div>
  <footer>
   <div class="footer-grid">
@@ -294,6 +301,56 @@ function recommendPlants(){
  });
 }
 document.getElementById('recommendBtn').addEventListener('click',recommendPlants);
+
+function createFarmPlan(){
+ const place=document.getElementById('place').value;
+ const sun=document.getElementById('sun').value;
+ const space=document.getElementById('space').value;
+ const box=document.getElementById('farmPlan');
+ box.innerHTML='';
+ const heading=document.createElement('h3');
+ heading.textContent='Your mini home farm';
+ box.appendChild(heading);
+ if(sun==='none'){
+  const msg=document.createElement('p');
+  msg.textContent='A fruit or vegetable farm cannot grow in complete darkness. Provide daylight or a suitable grow light, then create the plan again.';
+  box.appendChild(msg);return;
+ }
+ const order={indirect:0,low:1,partial:2,high:3};
+ const size={tiny:0,small:1,medium:2};
+ const edible=getPlants().filter(p=>p.category==='Fruits'||p.category==='Vegetables');
+ const matches=edible.map(p=>{
+  const trait=plantTraits[p.name];
+  if(!trait||!trait.places.includes(place))return null;
+  let score=trait.sun===sun?3:(Math.abs(order[trait.sun]-order[sun])===1?1:-2);
+  score+=size[trait.space]<=size[space]?2:-2;
+  return {...p,score,trait};
+ }).filter(p=>p&&p.score>=2).sort((a,b)=>b.score-a.score);
+ if(!matches.length){
+  const msg=document.createElement('p');
+  msg.textContent='No close fruit or vegetable matches were found for this combination. Try a brighter location or more growing space. Some crops also need seasonal adjustments.';
+  box.appendChild(msg);return;
+ }
+ const intro=document.createElement('p');intro.className='small';
+ intro.textContent='A starter container-farm shortlist based on your selected conditions. Start with a few pots rather than planting everything at once; check season and container depth before sowing.';
+ box.appendChild(intro);
+ const chosen=matches.slice(0,Math.min(4,matches.length));
+ chosen.forEach((p,i)=>{
+  const item=document.createElement('div');item.className='meta';item.style.marginTop='9px';
+  const name=document.createElement('strong');name.textContent=(i+1)+'. '+p.name;
+  const reason=document.createElement('span');reason.textContent=p.why+' Suggested space: '+p.space+'. Light: '+p.sunlight+'. Care: '+p.care+'.';
+  item.append(name,reason);box.appendChild(item);
+ });
+ const layout=document.createElement('div');layout.className='insight';
+ const label=document.createElement('strong');label.textContent='Simple layout idea';
+ const detail=document.createElement('div');
+ detail.textContent=space==='tiny'?'Use one or two small containers; prioritise compact crops such as spring onion if it appears in your matches.':space==='small'?'Arrange 2–3 containers along the brightest edge, keeping taller plants where they do not shade smaller crops.':'Use separate containers for each crop, place taller plants at the back, and leave room to reach and water every pot.';
+ layout.append(label,detail);box.appendChild(layout);
+ const note=document.createElement('p');note.className='small';
+ note.textContent='This is a rule-based starter plan, not a guaranteed harvest forecast. Actual success depends on season, variety, pot depth, drainage, watering and local weather.';
+ box.appendChild(note);
+}
+document.getElementById('farmPlanBtn').addEventListener('click',createFarmPlan);
 
 document.querySelectorAll('nav button[data-tab]').forEach(button=>{
  button.addEventListener('click',()=>{
