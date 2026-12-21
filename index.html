@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGROSMART AI | Home Growing Assistant</title>
+<title>LedgeFarm | Home Growing Assistant</title>
 <style>
 :root{--green:#174b2b;--green2:#267044;--bg:#f3f7f1;--muted:#68796d;--line:#dce8dc}
 *{box-sizing:border-box}
@@ -80,7 +80,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
 </head>
 <body>
 <header>
- <div><h1>🌱 AGROSMART AI</h1><p>Smart monitoring for small-space home gardening</p></div>
+ <div><h1>🌱 LedgeFarm</h1><p>Smart monitoring for small-space home gardening</p></div>
  <span class="pill" id="connection">Checking sensor bridge…</span>
  <div class="nav-row">
   <nav aria-label="Main navigation">
@@ -98,7 +98,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
  <div id="homeTab" class="tab-panel active">
  <section class="status" style="border-left:5px solid #267044">
   <h2 style="margin:0 0 8px">🌿 PLANTS SUITABLE FOR CURRENT CONDITIONS</h2>
-  <div id="currentPlantSuitability"><strong>Waiting for verified growing conditions.</strong><p class="small">Your sensor values are currently raw and uncalibrated, so AGROSMART AI cannot safely decide which plants suit the live conditions yet. For now, use the environment matcher in the AI Segment to choose plants based on your sunlight and available space.</p></div>
+  <div id="currentPlantSuitability"><strong>Waiting for verified growing conditions.</strong><p class="small">Your sensor values are currently raw and uncalibrated, so LedgeFarm cannot safely decide which plants suit the live conditions yet. For now, use the environment matcher in the AI Segment to choose plants based on your sunlight and available space.</p></div>
  </section>
  <section>
   <h2>📟 Current Sensor Readings</h2>
@@ -125,7 +125,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
 
  <div id="aiTab" class="tab-panel">
  <section class="section">
-  <h2>🤖 AGROSMART AI — Plant Intelligence</h2>
+  <h2>🤖 LedgeFarm — Plant Intelligence</h2>
   <p class="small">Browse compact ornamental plants, fruits, vegetables and herbs suitable for pots, balconies and small growing spaces.</p>
   <div class="controls">
    <div><label for="category">Plant category</label><select id="category"><option value="all">All categories</option></select></div>
@@ -153,7 +153,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
  <footer>
   <div class="footer-grid">
    <div class="footer-brand">
-    <h2>AGROSMART AI</h2>
+    <h2>LedgeFarm</h2>
     <p>Smart Gardening, Powered by Intelligence.</p>
     <p>Making small-space gardening easier through plant guidance and smart environmental monitoring.</p>
    </div>
@@ -176,7 +176,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
    </div>
   </div>
   <div class="footer-bottom">
-   <span>© 2026 AGROSMART AI. All rights reserved.</span>
+   <span>© 2026 LedgeFarm. All rights reserved.</span>
    <span>Student smart-gardening prototype · Growing smarter, one plant at a time.</span>
   </div>
  </footer>
@@ -186,13 +186,13 @@ let plantGroups=[];
 const themeTrigger=document.getElementById('themeTrigger');
 function setTheme(theme){
  document.body.dataset.theme=theme;
- try{localStorage.setItem('agrosmart-theme',theme);}catch(error){}
+ try{localStorage.setItem('ledgefarm-theme',theme);}catch(error){}
  const dark=theme==='dark';
  themeTrigger.textContent=dark?'☀️ Light mode':'🌙 Dark mode';
  themeTrigger.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
 }
 let savedTheme='light';
-try{savedTheme=localStorage.getItem('agrosmart-theme')||'light';}catch(error){}
+try{savedTheme=localStorage.getItem('ledgefarm-theme')||'light';}catch(error){}
 setTheme(savedTheme==='dark'?'dark':'light');
 themeTrigger.addEventListener('click',()=>{
  setTheme(document.body.dataset.theme==='dark'?'light':'dark');
