@@ -1,2 +1,2 @@
-# AGROSMART-AI
+# LedgeFarm
 AI-powered Smart Farming Dashboard
