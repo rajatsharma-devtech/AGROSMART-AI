@@ -37,7 +37,7 @@ h2{margin:0 0 12px;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .card h3{font-size:14px;color:#52715a;margin:0 0 10px}
 .value{font-size:28px;font-weight:700;color:var(--green)}
-.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}\n.light-condition{font-size:16px;font-weight:800;color:#174b2b;line-height:1.4;margin-top:10px;padding:9px 11px;background:#e7f2e8;border-left:4px solid #267044;border-radius:7px}\nbody[data-theme="dark"] .light-condition{color:#d5f5da;background:#263e2c;border-left-color:#8bd49a}
 .tag{display:inline-block;background:#e7f2e8;color:#27613a;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px 4px 3px 0}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 label{display:block;font-size:13px;font-weight:bold;color:#48634e;margin-bottom:6px}
@@ -105,7 +105,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
   <div class="grid">
    <article class="card"><h3>pH SENSOR</h3><div class="value" id="ph">--</div><div class="note">Calibration required. This is not an actual pH value.</div></article>
    <article class="card"><h3>WATER SENSOR</h3><div class="value" id="water">--</div><div class="note">Raw output; wet/dry meaning needs verification.</div></article>
-   <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="note" id="lightCondition">Light condition: waiting for reading</div><div class="note">Custom sensor bands; not lux or a percentage.</div></article>
+   <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="light-condition" id="lightCondition">LIGHT CONDITION: WAITING FOR READING</div><div class="note">Custom sensor bands; not lux or a percentage.</div></article>
    <article class="card"><h3>TEMPERATURE SENSOR</h3><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
   </div>
   <div class="insight"><strong>How to read these values</strong><div id="insight">Waiting for readings. Raw values are displayed for testing; they are not yet reliable measurements for plant-care decisions.</div></div>
@@ -441,7 +441,7 @@ async function refreshData(){
    else if(lightReading<=175)lightLabel='Mild Light';
    else lightLabel='Perfect Light';
   }
-  document.getElementById('lightCondition').textContent='Light condition: '+lightLabel;
+  document.getElementById('lightCondition').textContent='LIGHT CONDITION: '+lightLabel.toUpperCase();
   document.getElementById('temperature').textContent=d.temperature_raw??'--';
   if(typeof d.irrigation_active==='boolean'){
    irrigationToggle.setAttribute('aria-pressed',String(d.irrigation_active));
