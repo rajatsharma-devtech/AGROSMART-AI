@@ -151,6 +151,22 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
  </section>
 
  <section class="section">
+  <h2>💧 Smart Irrigation Control</h2>
+  <p class="small">Start a controlled irrigation cycle. The Arduino will operate the two dosing servos first, then run the 12V pump for a limited time. Keep the local Python bridge running on the connected laptop.</p>
+  <div class="plant-panel">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <div><h3 id="irrigationState">Irrigation is OFF</h3><p class="small" id="irrigationMessage">System idle. Switch ON to request one dosing and irrigation cycle.</p></div>
+    <button type="button" id="irrigationToggle" aria-pressed="false">💧 Start irrigation</button>
+   </div>
+   <div class="range-grid">
+    <div class="range-card"><strong>Cycle sequence</strong><p>Manure servo → water servo → pump → automatic stop.</p></div>
+    <div class="range-card"><strong>Safety</strong><p>One cycle per ON command. The Arduino must enforce a maximum pump runtime and stop on OFF or communication timeout.</p></div>
+   </div>
+   <p class="small">Prototype control: use only a low-voltage 12V DC pump supply with a correctly rated relay module. Keep water away from the Arduino, relay and wiring. Do not leave the prototype unattended.</p>
+  </div>
+ </section>
+
+ <section class="section">
   <h2>🍅 Build My Mini Home Farm</h2>
   <p class="small">Get a separate fruit-and-vegetable growing plan for your selected location, light level and available space above. This planner only includes edible fruit and vegetable crops, not ornamental plants or herbs.</p>
   <button type="button" id="farmPlanBtn">Create my mini farm plan</button>
@@ -376,6 +392,39 @@ async function loadPlants(){
   plantSelect.innerHTML='<option>Plant data unavailable</option>';
  }
 }
+const irrigationToggle=document.getElementById('irrigationToggle');
+const irrigationState=document.getElementById('irrigationState');
+const irrigationMessage=document.getElementById('irrigationMessage');
+let irrigationBusy=false;
+async function setIrrigation(enabled){
+ if(irrigationBusy)return;
+ irrigationBusy=true;
+ irrigationToggle.disabled=true;
+ irrigationMessage.textContent='Sending command to the local Arduino bridge…';
+ try{
+  const response=await fetch('http://127.0.0.1:5000/irrigation',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({enabled})
+  });
+  if(!response.ok)throw new Error('Bridge rejected the command');
+  const result=await response.json();
+  const active=!!result.enabled;
+  irrigationToggle.setAttribute('aria-pressed',String(active));
+  irrigationToggle.textContent=active?'⏹ Stop irrigation':'💧 Start irrigation';
+  irrigationState.textContent=active?'Irrigation cycle requested':'Irrigation is OFF';
+  irrigationMessage.textContent=result.message||'Command sent. Check the hardware before leaving it running.';
+ }catch(error){
+  irrigationState.textContent='Control unavailable';
+  irrigationMessage.textContent='Could not reach the local bridge. Start bridge.py on the connected laptop and try again.';
+ }finally{
+  irrigationBusy=false;
+  irrigationToggle.disabled=false;
+ }
+}
+irrigationToggle.addEventListener('click',()=>{
+ const active=irrigationToggle.getAttribute('aria-pressed')==='true';
+ setIrrigation(!active);
+});
 async function refreshData(){
  try{
   const response=await fetch('http://127.0.0.1:5000/data',{cache:'no-store'});
