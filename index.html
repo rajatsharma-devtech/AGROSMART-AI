@@ -105,7 +105,7 @@ body[data-theme="dark"] .reading-status{background:#59451b;color:#ffe5a1}
   <div class="grid">
    <article class="card"><h3>pH SENSOR</h3><div class="value" id="ph">--</div><div class="note">Calibration required. This is not an actual pH value.</div></article>
    <article class="card"><h3>WATER SENSOR</h3><div class="value" id="water">--</div><div class="note">Raw output; wet/dry meaning needs verification.</div></article>
-   <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="note">Raw light reading; not lux or a percentage.</div></article>
+   <article class="card"><h3>LIGHT SENSOR</h3><div class="value" id="light">--</div><div class="note" id="lightCondition">Light condition: waiting for reading</div><div class="note">Custom sensor bands; not lux or a percentage.</div></article>
    <article class="card"><h3>TEMPERATURE SENSOR</h3><div class="value" id="temperature">--</div><div class="note">Raw reading; unit and calibration need verification.</div></article>
   </div>
   <div class="insight"><strong>How to read these values</strong><div id="insight">Waiting for readings. Raw values are displayed for testing; they are not yet reliable measurements for plant-care decisions.</div></div>
@@ -433,6 +433,15 @@ async function refreshData(){
   document.getElementById('ph').textContent=d.ph_raw??'--';
   document.getElementById('water').textContent=d.water??'--';
   document.getElementById('light').textContent=d.light_raw??'--';
+  const lightReading=Number(d.light_raw);
+  let lightLabel='Waiting for reading';
+  if(Number.isFinite(lightReading)){
+   if(lightReading===0)lightLabel='No Light';
+   else if(lightReading<100)lightLabel='Low Light';
+   else if(lightReading<=175)lightLabel='Mild Light';
+   else lightLabel='Perfect Light';
+  }
+  document.getElementById('lightCondition').textContent='Light condition: '+lightLabel;
   document.getElementById('temperature').textContent=d.temperature_raw??'--';
   if(typeof d.irrigation_active==='boolean'){
    irrigationToggle.setAttribute('aria-pressed',String(d.irrigation_active));
