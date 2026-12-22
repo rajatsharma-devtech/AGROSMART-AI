@@ -434,6 +434,11 @@ async function refreshData(){
   document.getElementById('water').textContent=d.water??'--';
   document.getElementById('light').textContent=d.light_raw??'--';
   document.getElementById('temperature').textContent=d.temperature_raw??'--';
+  if(typeof d.irrigation_active==='boolean'){
+   irrigationToggle.setAttribute('aria-pressed',String(d.irrigation_active));
+   irrigationToggle.textContent=d.irrigation_active?'⏹ Stop irrigation':'💧 Start irrigation';
+   irrigationState.textContent=d.irrigation_active?'Irrigation cycle running':'Irrigation is OFF';
+  }
   document.getElementById('status').textContent='Connected — receiving sensor data';
   document.getElementById('connection').textContent='🟢 Local bridge connected';
  }catch(error){
